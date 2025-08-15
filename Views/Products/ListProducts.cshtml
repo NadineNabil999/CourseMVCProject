@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Product>
+
+<table>
+    <thead>
+        <tr><th>Name</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.CreateDate</td>
+            </tr>
+        }
+    </tbody>
+</table>

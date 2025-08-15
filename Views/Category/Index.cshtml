@@ -1,0 +1,68 @@
+﻿@model IEnumerable<CourseMVCProject.Models.Category>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        .responsive-table th,
+        .responsive-table td {
+            text-align: middle;
+            vertical-align: middle;
+        }
+
+        .table {
+            border: none !important;
+        }
+
+            .table th,
+            .table td {
+                border: none !important;
+            }
+    </style>
+}
+
+<div class="container">
+    <h2 style="color:white">Categories</h2>
+
+    <!-- فورم البحث -->
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" name="searchName" class="form-control" placeholder="Search by name"
+                       value="@Context.Request.Query["searchName"]" />
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a asp-action="Index" class="btn btn-secondary">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <p>
+        <a class="btn btn-primary" asp-action="Create">Create New Category</a>
+    </p>
+
+    <table class="table table-striped responsive-table">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="">@item.Name</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this category?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

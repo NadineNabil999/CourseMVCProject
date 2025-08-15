@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Product>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/site.css" />
+}
+
+<div class="container">
+    <h2 style="color:white">Products</h2>
+
+    <!-- فورم البحث والتصفية -->
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" name="searchName" class="form-control" placeholder="Search by name"
+                       value="@Context.Request.Query["searchName"]" />
+            </div>
+            
+            <div class="col-md-4">
+                <select name="categoryId" class="form-control" asp-items="ViewBag.CategoryId">
+                    <option value="">-- All Categories --</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a asp-action="Index" class="btn btn-secondary">Reset</a>
+            </div>
+            <br />
+        </div>
+    </form>
+
+    <p>
+        <a class="btn btn-primary" asp-action="Create">Create New Product</a>
+    </p>
+
+    <table class="responsive-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Create Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td>@item.Category?.Name</td>
+                    <td>@item.CreateDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this item?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
